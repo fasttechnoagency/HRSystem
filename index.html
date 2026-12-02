@@ -195,7 +195,6 @@ h1,h2,h3,h4{font-family:var(--font);font-weight:700;line-height:1.4}
 .gate-icon.ok{background:var(--primary-soft);color:var(--primary);border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
 .gate-card h1{font-size:26px;margin-bottom:10px;color:var(--panel-text)}
 .gate-card p{color:var(--panel-sub)}
-.ip-chip{display:inline-flex;gap:8px;align-items:center;margin:20px 0;padding:8px 18px;border-radius:999px;background:var(--primary-soft);border:1px solid color-mix(in srgb,var(--primary) 28%,transparent);font-family:var(--display);color:var(--primary-ink);direction:ltr}
 .spinner{width:44px;height:44px;border-radius:50%;border:3px solid var(--panel-line-strong);border-top-color:var(--cyan);border-right-color:var(--primary);animation:spin .85s linear infinite;margin:0 auto 18px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -666,7 +665,7 @@ tbody tr:hover td{background:var(--row-hover)}
 @media (prefers-reduced-motion:reduce){.glow-frame::before,.gate-card::before,.ai-card::before,.speed{animation:none!important}}
 
 </style></head><body>
-<div id="hr-root"><div id="gate" class="screen"><button type="button" class="icon-btn gate-theme-btn" data-act="toggleTheme" title="تبديل المظهر الفاتح / الداكن"><i data-lucide="moon" class="theme-ic"></i></button><div class="gate-card"><div class="gate-brand"><img class="ft-logo-img sm" src="https://chat.fasttechnoagency.com/__l5e/assets-v1/7fb0044a-0e85-423f-b299-70592f96806b/fast-techno-group-logo.png" alt="Fast Techno" onerror="this.style.display='none'"><span>FAST TECHNO</span></div><div class="spinner"></div><h1>جارٍ التحقق من شبكة الشركة…</h1><p>يتم التأكد من أنك متصل من داخل شبكة Fast Techno.</p></div></div>
+<div id="hr-root"><div id="gate" class="screen"><button type="button" class="icon-btn gate-theme-btn" data-act="toggleTheme" title="تبديل المظهر الفاتح / الداكن"><i data-lucide="moon" class="theme-ic"></i></button><div class="gate-card"><div class="gate-brand"><img class="ft-logo-img sm" src="https://chat.fasttechnoagency.com/__l5e/assets-v1/7fb0044a-0e85-423f-b299-70592f96806b/fast-techno-group-logo.png" alt="Fast Techno" onerror="this.style.display='none'"><span>FAST TECHNO</span></div><div class="spinner"></div><h1>جارٍ تحميل البوابة…</h1><p>يرجى الانتظار لحظات بينما يتم تجهيز بوابة Fast Techno.</p></div></div>
 
 <div id="login" class="login hidden">
   <div class="login-brand">
@@ -678,9 +677,9 @@ tbody tr:hover td{background:var(--row-hover)}
       <p>منصة موحّدة للإدارة والموظفين: الحضور، الإجازات، الأداء، الرواتب والتقارير — مع مساعد ذكاء اصطناعي يحلل بيانات فريقك لحظياً.</p>
     </div>
     <div class="feat-row">
-      <div class="feat"><i data-lucide="shield-check"></i>مقيّد بشبكة الشركة</div>
+      <div class="feat"><i data-lucide="shield-check"></i>أمان وحماية متقدمة</div>
       <div class="feat"><i data-lucide="sparkles"></i>تحليلات بالذكاء الاصطناعي</div>
-      <div class="feat"><i data-lucide="fingerprint"></i>حضور مرتبط بعنوان IP</div>
+      <div class="feat"><i data-lucide="clock"></i>تتبع ذكي للحضور والدوام</div>
       <div class="feat"><i data-lucide="wallet"></i>رواتب آلية</div>
     </div>
   </div>
@@ -904,11 +903,10 @@ async function logout() { try { Live.stop(); } catch {} await sb.auth.signOut();
 function roleLabel(r) { return { admin: "مدير النظام", hr: "الموارد البشرية", accountant: "المحاسب", employee: "موظف" }[r] || r; }
 
 /* ---------- boot ---------- */
-function showGate(net) {
+function showGate() {
   $("#gate").classList.remove("hidden");
-  $("#gate").innerHTML = `<button type="button" class="icon-btn gate-theme-btn" data-act="toggleTheme" title="تبديل المظهر الفاتح / الداكن"><i data-lucide="moon" class="theme-ic"></i></button><div class="gate-card"><div class="gate-brand"><img class="ft-logo-img sm" src="https://chat.fasttechnoagency.com/__l5e/assets-v1/7fb0044a-0e85-423f-b299-70592f96806b/fast-techno-group-logo.png" alt="Fast Techno" onerror="this.style.display='none'"><span>FAST TECHNO</span></div><div class="gate-icon"><i data-lucide="shield-x"></i></div>
-    <h1>الوصول مرفوض</h1><p>هذا النظام متاح فقط من داخل شبكة الإنترنت الخاصة بشركة <b>Fast Techno</b>. يرجى الاتصال بشبكة الشركة ثم إعادة المحاولة.</p>
-    <div class="ip-chip"><i data-lucide="globe"></i>${esc(net.ip || "عنوان غير معروف")}</div>
+  $("#gate").innerHTML = `<button type="button" class="icon-btn gate-theme-btn" data-act="toggleTheme" title="تبديل المظهر الفاتح / الداكن"><i data-lucide="moon" class="theme-ic"></i></button><div class="gate-card"><div class="gate-brand"><img class="ft-logo-img sm" src="https://chat.fasttechnoagency.com/__l5e/assets-v1/7fb0044a-0e85-423f-b299-70592f96806b/fast-techno-group-logo.png" alt="Fast Techno" onerror="this.style.display='none'"><span>FAST TECHNO</span></div><div class="gate-icon"><i data-lucide="shield-alert"></i></div>
+    <h1>الخدمة غير متاحة حالياً</h1><p style="margin-bottom:22px">تعذّر الاتصال ببوابة <b>Fast Techno</b> في الوقت الحالي. يرجى إعادة المحاولة لاحقاً أو التواصل مع الإدارة.</p>
     <div><button class="btn btn-primary" onclick="location.reload()"><i data-lucide="refresh-cw"></i>إعادة المحاولة</button></div>
     </div>`;
   syncThemeUI();
@@ -1014,7 +1012,7 @@ function renderNav() {
     const b = n.badge ? n.badge() : 0;
     return `<a class="${n.cls || ""} ${S.view === n.id ? "active" : ""}" data-act="go" data-v="${n.id}"><i data-lucide="${n.icon}"></i><span>${n.label}</span>${b ? `<span class="count">${b}</span>` : ""}</a>`;
   }).join("");
-  $("#netPill").innerHTML = `<span class="dot ${S.net.source === "open" ? "warn" : ""}"></span><span>${S.net.source === "open" ? "لم تُحدَّد شبكة الشركة بعد" : "شبكة الشركة · آمن"}</span><span class="mono" style="margin-inline-start:auto;color:var(--panel-muted)">${esc(S.net.ip || "")}</span>`;
+  $("#netPill").innerHTML = `<span class="dot"></span><span>بوابة Fast Techno · اتصال آمن</span>`;
 }
 function go(v) {
   if (!canSee(v)) v = "dashboard";
@@ -1312,9 +1310,6 @@ function clockCard() {
           <span class="date">الدوام ${cfg.WORK_START} – ${cfg.WORK_END}${rec ? ` · Online منذ ${fmtTime(rec.check_in)}${rec.status === "late" ? " " + badge("late") : ""}${rec.check_out ? " · Offline " + fmtTime(rec.check_out) : ""}` : " · اضغط Online لبدء الدوام"}</span>
         </div>
       </div>
-      <div style="text-align:left">
-        <div class="date" style="font-size:12px">مرتبط بشبكة الشركة · <span class="mono">${esc(S.net.ip || "")}</span></div>
-      </div>
     </div>
     <div class="status-grid">${buttons}</div>
     <div class="clock-foot">
@@ -1337,7 +1332,7 @@ async function switchWorkStatus(nextSt) {
   S.ui.statusBusy = true;
   try {
     const n = await checkNetwork();
-    if (!n.ok) throw new Error("لا يمكن تحديث الحالة من خارج شبكة الشركة");
+    if (!n.ok) throw new Error("تعذّر تحديث الحالة حالياً، يرجى إعادة المحاولة لاحقاً");
     const empId = S.user.employee_id;
     const today = todayISO();
     const now = new Date().toISOString();
@@ -1677,7 +1672,7 @@ ACTIONS.attForm = ({ id, emp, date }) => {
 };
 FORMS.saveAtt = (d, f) => act(async () => { const ci = new Date(`${d.date}T${d.in}`).toISOString(); const row = { employee_id: d.employee_id, date: d.date, check_in: ci, check_out: d.out ? new Date(`${d.date}T${d.out}`).toISOString() : null, status: isLate(ci) ? "late" : "present" }; f.dataset.id ? await DB.update("attendance", f.dataset.id, row) : await DB.insert("attendance", { ...row, ip: "manual" }); closeModal(); log("تعديل يدوي للحضور", empName(d.employee_id) + " " + d.date); }, "تم حفظ السجل");
 ACTIONS.attDelete = ({ id }) => confirmBox("حذف سجل الحضور هذا؟", () => act(async () => { await DB.remove("attendance", id); log("حذف سجل حضور", id); }, "تم الحذف"));
-ACTIONS.exportAtt = () => { const date = S.ui.attDate || todayISO(); downloadText(`attendance-${date}.csv`, toCSV(S.db.attendance.filter((a) => a.date === date), [[(r) => empName(r.employee_id), "الموظف"], ["date", "التاريخ"], [(r) => fmtTime(r.check_in), "Online / الحضور"], [(r) => fmtTime(r.check_out), "Offline / الانصراف"], [(r) => fmtDur(empStatusSummary(r.employee_id, date).totals.online), "مدة Online"], [(r) => fmtDur(empStatusSummary(r.employee_id, date).totals.break), "مدة Break"], [(r) => fmtDur(empStatusSummary(r.employee_id, date).totals.busy), "مدة Busy"], [(r) => fmtDur(empStatusSummary(r.employee_id, date).totals.offline), "مدة Offline"], [(r) => ST[r.status]?.[0], "الحالة"], ["ip", "IP"]]), "text/csv"); };
+ACTIONS.exportAtt = () => { const date = S.ui.attDate || todayISO(); downloadText(`attendance-${date}.csv`, toCSV(S.db.attendance.filter((a) => a.date === date), [[(r) => empName(r.employee_id), "الموظف"], ["date", "التاريخ"], [(r) => fmtTime(r.check_in), "Online / الحضور"], [(r) => fmtTime(r.check_out), "Offline / الانصراف"], [(r) => fmtDur(empStatusSummary(r.employee_id, date).totals.online), "مدة Online"], [(r) => fmtDur(empStatusSummary(r.employee_id, date).totals.break), "مدة Break"], [(r) => fmtDur(empStatusSummary(r.employee_id, date).totals.busy), "مدة Busy"], [(r) => fmtDur(empStatusSummary(r.employee_id, date).totals.offline), "مدة Offline"], [(r) => ST[r.status]?.[0], "الحالة"]]), "text/csv"); };
 ACTIONS.exportAttMonth = () => downloadText(`attendance-${S.ui.attMonth || monthKey()}.csv`, toCSV(S.ui.attMonthRows || [], [[(r) => r.e.full_name, "الموظف"], ["present", "الحضور"], ["late", "التأخير"], ["lv", "الإجازات"], ["abs", "الغياب"], [(r) => fmtNum(r.hours, 1), "الساعات"], [(r) => r.rate + "%", "الالتزام"]]), "text/csv");
 
 /* Leaves */
